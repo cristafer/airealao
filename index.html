@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Descubre los mejores destinos turísticos de la Costa Caribe colombiana. Guía informativa sobre Cartagena, Santa Marta, La Guajira y más.">
+    <title>Tesoros del Caribe: Guía de la Costa Colombiana</title>
+    <style>
+        /* --- VARIABLES Y RESET --- */
+        :root {
+            --primary: #009688; /* Turquesa Mar */
+            --secondary: #FFC107; /* Amarillo Sol */
+            --accent: #FF5722; /* Coral Atardecer */
+            --dark: #263238; /* Gris Oscuro */
+            --light: #F5F5F5; /* Gris Claro */
+            --white: #FFFFFF;
+            --text-body: #455A64;
+            --success: #4CAF50; /* Verde Palma */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-body);
+            background-color: var(--white);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* --- LAYOUT & UTILIDADES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: #E64A19;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(rgba(0, 150, 136, 0.8), rgba(0, 77, 64, 0.8)), url('https://images.unsplash.com/photo-1583531352515-8884af319dc1?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- DESTINATIONS (GRID COLORIDO) --- */
+        .destinations {
+            background-color: var(--light);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            color: var(--primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 60px;
+            display: block;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            border-bottom: 5px solid transparent;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        /* Bordes coloridos para cada tarjeta */
+        .card:nth-child(1) { border-color: var(--primary); }
+        .card:nth-child(2) { border-color: var(--secondary); }
+        .card:nth-child(3) { border-color: var(--accent); }
+
+        .card-img {
+            height: 200px;
+            object-fit: cover;
+            width: 100%;
+        }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .card-text {
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .card-link {
+            color: var(--primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        /* --- INFO SECTION (Diseño alternado) --- */
+        .info-block {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            margin-bottom: 80px;
+        }
+
+        .info-block:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .info-text {
+            flex: 1;
+        }
+
+        .info-text h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .info-image {
+            flex: 1;
+            border-radius: 10px;
+            box-shadow: 10px 10px 0 var(--secondary);
+        }
+
+        /* --- NEWSLETTER / CTA --- */
+        .cta-section {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .cta-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cta-form {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .cta-input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: var(--dark);
+        }
+
+        .btn-secondary:hover {
+            background-color: #FFD54F;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--dark);
+            color: #B0BEC5;
+            padding: 60px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            color: var(--white);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--secondary);
+        }
+
+        .legal-bar {
+            border-top: 1px solid #37474F;
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .navbar {
+                position: relative;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+                text-align: center;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .info-block, .info-block:nth-child(even) {
+                flex-direction: column;
+                gap: 30px;
+            }
+            
+            .info-image {
+                box-shadow: 5px 5px 0 var(--secondary);
+                width: 100%;
+            }
+
+            .cta-form {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container navbar">
+            <a href="#" class="logo">Caribe<span style="color:var(--secondary)">Real</span></a>
+            <div class="menu-toggle" id="mobile-menu">
+                &#9776; </div>
+            <nav>
+                <ul class="nav-links" id="nav-list">
+                    <li><a href="#destinos">Destinos</a></li>
+                    <li><a href="#cultura">Cultura</a></li>
+                    <li><a href="#gastronomia">Gastronomía</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Descubre la Magia de la Costa Colombiana</h1>
+            <p>Desde las murallas históricas de Cartagena hasta las playas vírgenes del Tayrona. Información veraz y actualizada para el viajero consciente.</p>
+            <a href="#destinos" class="btn btn-primary">Explorar Destinos</a>
+        </div>
+    </section>
+
+    <section id="destinos" class="section-padding destinations">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-subtitle">Tu próxima aventura</span>
+                <h2 class="section-title">Destinos Imperdibles</h2>
+            </div>
+
+            <div class="grid-container">
+                <article class="card">
+                    <img src="https://images.unsplash.com/photo-1598616239103-68936997970d?q=80&w=600&auto=format&fit=crop" alt="Parque Nacional Natural Tayrona" class="card-img">
+                    <div class="card-body">
+                        <h3 class="card-title">Parque Tayrona</h3>
+                        <p class="card-text">Donde la selva se encuentra con el mar Caribe. El Parque Tayrona ofrece senderos ecológicos, playas cristalinas como Cabo San Juan y una conexión única con la naturaleza y las comunidades indígenas locales.</p>
+                        <a href="#" class="card-link">Leer guía completa &rarr;</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <img src="https://images.unsplash.com/photo-1583531352515-8884af319dc1?q=80&w=600&auto=format&fit=crop" alt="Calles coloniales de Cartagena" class="card-img">
+                    <div class="card-body">
+                        <h3 class="card-title">Cartagena de Indias</h3>
+                        <p class="card-text">Patrimonio de la Humanidad. Recorre sus calles coloridas, admira la arquitectura colonial, visita el Castillo de San Felipe y disfruta de una oferta gastronómica de clase mundial en el centro amurallado.</p>
+                        <a href="#" class="card-link">Leer guía completa &rarr;</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <img src="https://images.unsplash.com/photo-1534943003426-3d2315197022?q=80&w=600&auto=format&fit=crop" alt="Desierto de la Guajira" class="card-img">
+                    <div class="card-body">
+                        <h3 class="card-title">La Guajira</h3>
+                        <p class="card-text">Un paisaje de contrastes donde el desierto abraza el océano. Visita el Cabo de la Vela y Punta Gallinas, sumérgete en la cultura Wayuu y observa atardeceres inolvidables desde las dunas de Taroa.</p>
+                        <a href="#" class="card-link">Leer guía completa &rarr;</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="cultura" class="section-padding">
+        <div class="container">
+            <div class="info-block">
+                <div class="info-text">
+                    <h3>Riqueza Cultural y Musical</h3>
+                    <p>La costa caribe es la cuna de ritmos que definen a Colombia ante el mundo, como la Cumbia y el Vallenato. Ciudades como Barranquilla, con su famoso Carnaval (Patrimonio Oral e Inmaterial de la Humanidad), ofrecen una explosión de color, danza y tradición que todo visitante debe experimentar al menos una vez en la vida.</p>
+                </div>
+                <img src="https://images.unsplash.com/photo-1565843298787-73d8bb969767?q=80&w=600&auto=format&fit=crop" alt="Bailarina de cumbia colombiana" class="info-image">
+            </div>
+
+            <div id="gastronomia" class="info-block">
+                <div class="info-text">
+                    <h3>Gastronomía Costeña</h3>
+                    <p>No se puede hablar de la costa sin mencionar su comida. Desde la arepa de huevo en Luruaco hasta el arroz con coco y pargo rojo frito en cualquier playa. La cocina caribeña es una fusión de sabores indígenas, africanos y españoles, caracterizada por el uso de mariscos frescos, plátano, yuca y frutas tropicales.</p>
+                </div>
+                <img src="https://images.unsplash.com/photo-1625937759420-26d7e003e04c?q=80&w=600&auto=format&fit=crop" alt="Plato típico costeño con pescado frito" class="info-image">
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding cta-section text-center">
+        <div class="container cta-content">
+            <h2>Únete a nuestra comunidad de viajeros</h2>
+            <p>Recibe consejos de viaje verificados, actualizaciones sobre el estado de las vías y guías ocultas de la costa colombiana.</p>
+            <form class="cta-form" onsubmit="event.preventDefault(); alert('Gracias por suscribirte. Pronto recibirás noticias.');">
+                <input type="email" placeholder="Tu correo electrónico" class="cta-input" required>
+                <button type="submit" class="btn btn-secondary">Suscribirme</button>
+            </form>
+        </div>
+    </section>
+
+    <footer id="contacto">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Sobre Nosotros</h4>
+                    <p>Somos un blog informativo dedicado a promover el turismo responsable y la belleza natural de la costa atlántica colombiana. Información veraz para viajeros reales.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="#">Inicio</a></li>
+                        <li><a href="#">Destinos Populares</a></li>
+                        <li><a href="#">Consejos de Viaje</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Política de Privacidad</a></li>
+                        <li><a href="#">Términos de Uso</a></li>
+                        <li><a href="#">Política de Cookies</a></li>
+                        <li><a href="#">Contacto</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="legal-bar">
+                <p>&copy; 2023 CaribeReal Blog de Turismo. Todos los derechos reservados.</p>
+                <p>Este sitio es meramente informativo.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Lógica del menú móvil
+            const menuToggle = document.getElementById('mobile-menu');
+            const navList = document.getElementById('nav-list');
+
+            menuToggle.addEventListener('click', () => {
+                navList.classList.toggle('active');
+            });
+
+            // Smooth Scroll para enlaces internos
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    // Cerrar menú móvil si está abierto al hacer clic
+                    if(navList.classList.contains('active')) {
+                        navList.classList.remove('active');
+                    }
+
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+            // Pequeña animación de entrada al hacer scroll (Intersection Observer)
+            const cards = document.querySelectorAll('.card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            cards.forEach(card => {
+                // Estado inicial para la animación
+                card.style.opacity = 0;
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
